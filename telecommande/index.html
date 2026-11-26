@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a090b">
+<title>Pillar Gauge</title>
+<style>
+/* Télécommande du Pillar Gauge — page autonome, sans internet (servie par le compteur sur 192.168.4.1). */
+:root{--bg:#0a090b;--card:#141316;--card2:#0f0e11;--line:#242127;--line2:#2f2b33;--ink:#ece7e2;--mute:#8f8794;--soft:#b3acb6;--g:#ff2a3c;
+  --f:'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--m:'JetBrains Mono',ui-monospace,'Cascadia Mono',Menlo,Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 var(--f);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit}
+.app{height:100%;display:grid;grid-template-columns:minmax(300px,42%) 1fr;gap:16px;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+/* ----- colonne cadran ----- */
+.live{min-height:0;display:flex;flex-direction:column;gap:12px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:13px;letter-spacing:4px;color:var(--mute)}
+.brand b{color:var(--ink);font-weight:500}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);font-size:13px;color:var(--soft)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#6f6873}
+.pill.on i{background:#39ff8a;box-shadow:0 0 8px #39ff8a}
+.stage{flex:1;min-height:0;position:relative;border-radius:26px;background:radial-gradient(ellipse 80% 70% at 70% 20%,#1d2433 0%,#0e1016 60%,#0a090b 100%);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stage::before{content:'';position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--g) 30%,transparent) 0%,transparent 66%);transition:background .4s}
+.bezel{position:relative;width:min(86%,calc(100% - 20px));max-width:420px;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 200deg,#6d6d73,#2a2a2e,#8a8a90,#2a2a2e,#6d6d73);box-shadow:0 18px 40px rgba(0,0,0,.75),0 0 0 6px #1a1a1d;display:flex;align-items:center;justify-content:center}
+.scaler{position:absolute;left:50%;top:50%;width:300px;height:300px;transform-origin:0 0}
+.face{position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 18px rgba(0,0,0,.9);touch-action:pan-y;cursor:grab}
+.face div{position:absolute}
+.gtick{left:50%;top:50%;transform-origin:50% 0;border-radius:2px}
+.blink{animation:blink .25s linear infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+.dim{inset:0;border-radius:50%;background:#000;pointer-events:none;transition:opacity .3s}
+.nav{display:flex;align-items:center;gap:10px}
+.nav .name{flex:1;text-align:center;font-size:18px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.round{width:56px;height:56px;flex:none;border-radius:50%;border:1px solid var(--line2);background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px;transition:background .2s,border-color .2s}
+.round:active{background:#1d1b20;border-color:var(--g)}
+.lums{display:flex;align-items:center;gap:8px}
+.lums span{font-size:13px;letter-spacing:2px;color:var(--mute);width:42px}
+.seg{flex:1;display:flex;gap:6px}
+.seg button{flex:1;min-height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--card);cursor:pointer;font-weight:500;transition:background .2s,color .2s,border-color .2s}
+.seg button[aria-pressed="true"]{background:var(--g);border-color:var(--g);color:#0a090b}
+/* ----- colonne réglages ----- */
+.panel{min-height:0;display:flex;flex-direction:column;gap:12px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:5px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.tabs button{min-height:50px;border-radius:14px;border:0;background:transparent;color:var(--soft);cursor:pointer;font-size:16px;font-weight:500;transition:background .2s,color .2s}
+.tabs button[aria-selected="true"]{background:#24222a;color:var(--ink);box-shadow:inset 0 -2px 0 var(--g)}
+.body{flex:1;min-height:0;overflow:auto;border-radius:22px;background:var(--card);border:1px solid var(--line);padding:18px;overscroll-behavior:contain}
+.lab{font-size:12px;letter-spacing:2px;color:var(--mute);text-transform:uppercase;margin:4px 0 10px}
+.lab+.lab{margin-top:0}
+.blk+.blk{margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:46px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--card2);color:#d6d0d9;cursor:pointer;font-size:15px;font-weight:500;transition:background .2s,color .2s,border-color .2s}
+.chip[aria-pressed="true"]{background:var(--g);border-color:var(--g);color:#0a090b}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.th{border-radius:18px;padding:12px 8px;background:var(--card2);border:1px solid var(--line);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;transition:border-color .2s}
+.th[aria-pressed="true"]{border-color:var(--g)}
+.mini{position:relative;width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 3px #3a3a3f;display:flex;align-items:center;justify-content:center;font:20px/1 var(--m)}
+.mini .nd{position:absolute;left:50%;top:7px;width:3px;height:22px;margin-left:-1.5px;border-radius:2px;transform-origin:50% 21px;transform:rotate(40deg)}
+.sw{width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;font:500 11px var(--f);color:#0a090b}
+.btn{min-height:50px;padding:0 20px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.06);cursor:pointer;font-size:15px;font-weight:500;transition:background .2s}
+.btn:active{background:rgba(255,255,255,.12)}
+.btn.acc{background:var(--g);border-color:var(--g);color:#0a090b}
+.row{display:flex;align-items:center;gap:8px;min-height:60px;padding:6px 6px 6px 12px;border-radius:16px;background:var(--card2);border:1px solid var(--line);transition:border-color .2s,background .2s}
+.row.on{border-color:var(--g);background:color-mix(in srgb,var(--g) 8%,var(--card2))}
+.row+.row{margin-top:8px}
+.rmain{flex:1 1 0;min-width:0;overflow:hidden;display:flex;align-items:center;gap:12px;background:transparent;border:0;padding:0;cursor:pointer;text-align:left;min-height:48px}
+.rt{min-width:0}
+.rt b{display:block;font-size:16px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt small{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic{width:46px;height:46px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:transparent;color:var(--soft);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;padding:0}
+.ic.on{color:var(--g);border-color:var(--g)}
+.ic.warn{width:auto;padding:0 14px;border-radius:999px;color:#ff5b6a;border-color:#ff5b6a;font-size:14px}
+.ord{position:relative;height:56px;margin-bottom:6px;display:flex;align-items:center;gap:4px;padding:0 6px 0 2px;border-radius:14px;background:var(--card2);border:1px solid var(--line);transition:transform .2s ease,background .2s}
+.ord.cur{border-color:var(--g)}
+.ord.off{opacity:.45}
+.ord.drag{transition:none;z-index:3;background:#1d1b20;box-shadow:0 14px 30px rgba(0,0,0,.55)}
+.hd{width:44px;height:48px;flex:none;border:0;background:transparent;color:var(--mute);font-size:20px;cursor:grab;touch-action:none;border-radius:10px}
+.num{width:24px;flex:none;font:12px var(--m);color:#6f6873}
+.ord.cur .num{color:var(--g)}
+.oname{flex:1 1 0;min-width:0;background:transparent;border:0;text-align:left;cursor:pointer;font-size:16px;min-height:48px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ar{width:42px;height:42px;flex:none;border:0;border-radius:50%;background:transparent;color:var(--soft);cursor:pointer;font-size:18px}
+.ar:disabled{opacity:.25;cursor:default}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:56px;padding:0;background:transparent;border:0;cursor:pointer;text-align:left;font-size:16px}
+.tog i{position:relative;width:52px;height:30px;flex:none;border-radius:999px;background:#3a3640;transition:background .25s}
+.tog i::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .25s}
+.tog[aria-checked="true"] i{background:var(--g)}
+.tog[aria-checked="true"] i::after{left:25px}
+.form{border-radius:16px;border:1px solid var(--line2);background:var(--card2);padding:14px;display:grid;gap:12px;margin-bottom:14px}
+.in{width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line2);background:#0a090b;color:var(--ink);padding:0 14px;font:16px var(--f);margin-top:6px}
+.in:focus{outline:none;border-color:var(--g)}
+.empty{border-radius:16px;border:1px dashed var(--line2);padding:22px;text-align:center;color:var(--mute);font-size:15px}
+.foot{font-size:13px;color:var(--mute);margin-top:10px}
+button:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+@media (max-width:820px){
+  body{overflow:auto}
+  .app{height:auto;min-height:100%;grid-template-columns:1fr}
+  .stage{flex:none;height:min(78vw,380px)}
+  .body{overflow:visible}
+}
+@media (max-height:520px) and (min-width:821px){.lums span{display:none}.round{width:50px;height:50px}.seg button{min-height:44px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="live" aria-label="Compteur">
+    <div class="top">
+      <div class="brand"><b>PILLAR</b> GAUGE</div>
+      <div class="pill" id="link"><i></i><span>Hors ligne</span></div>
+    </div>
+    <div class="stage">
+      <div class="bezel" id="bezel">
+        <div class="scaler" id="scaler">
+          <div class="face" id="face" role="img" aria-label="Aperçu du compteur"></div>
+          <div class="dim" id="dim" style="position:absolute"></div>
+        </div>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="round" id="prev" aria-label="Jauge précédente">‹</button>
+      <div class="name" id="gname">Régime</div>
+      <button class="round" id="next" aria-label="Jauge suivante">›</button>
+    </div>
+    <div class="lums"><span>LUM.</span><div class="seg" id="lum"></div></div>
+  </section>
+
+  <section class="panel" aria-label="Réglages">
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-t="aff">Affichage</button>
+      <button role="tab" data-t="sty">Styles</button>
+      <button role="tab" data-t="dem">Démarrage</button>
+      <button role="tab" data-t="jau">Jauges</button>
+    </div>
+    <div class="body" id="body" role="tabpanel"></div>
+  </section>
+</div>
+
+<script>
+(function () {
+'use strict';
+/* ================== Données du compteur (identiques au site Pillar Gauge) ================== */
+const DEFS = [
+  { name: 'Régime', unit: 'tr/min ×1000', key: 'rpm', min: 0, max: 8000, major: 1000, minor: 5, step: 1000, red: 7200, lab: (v) => String(v / 1000), fmt: (v) => String(Math.round(v / 10) * 10) },
+  { name: 'Vitesse', unit: 'km/h', key: 'kmh', min: 0, max: 240, major: 20, minor: 2, step: 40, red: null, lab: String, fmt: (v) => String(Math.round(v)) },
+  { name: 'Temp. eau', unit: '°C', key: 'eau', min: 40, max: 130, major: 10, minor: 2, step: 20, red: 110, lab: String, fmt: (v) => String(Math.round(v)) },
+  { name: 'Temp. huile', unit: '°C', key: 'huile', min: 40, max: 150, major: 10, minor: 2, step: 20, red: 130, lab: String, fmt: (v) => String(Math.round(v)) },
+  { name: 'Temp. admission', unit: '°C', key: 'iat', min: -20, max: 80, major: 10, minor: 2, step: 20, red: 60, lab: String, fmt: (v) => String(Math.round(v)) },
+  { name: 'Papillon', unit: '%', key: 'tps', min: 0, max: 100, major: 10, minor: 2, step: 20, red: null, lab: String, fmt: (v) => String(Math.round(v)) },
+  { name: 'Batterie', unit: 'V', key: 'batt', min: 10, max: 16, major: 1, minor: 4, step: 1, red: 15, lab: String, fmt: (v) => v.toFixed(1) },
+  { name: 'G-mètre', unit: 'G', key: 'g', special: 'g', min: 0, max: 1.5, major: 0.5, minor: 1, step: 0.5, red: null, lab: String, fmt: (v) => v.toFixed(2) }
+];
+const THEMES = [
+  { name: 'Sport', mode: 'needle', face: '#0b0b0d', solid: '#0b0b0d', tick: '#d9d4cf', text: '#f2eee9', muted: '#8f8794', accent: '#ff2a3c', needle: '#ff2a3c', cap: '#1c1c20', track: '#1f1f23' },
+  { name: 'Rétro', mode: 'needle', face: 'radial-gradient(circle at 50% 45%, #241a0d 0%, #120d07 80%)', solid: '#16110a', tick: '#f0c27a', text: '#ffdca3', muted: '#a88b5e', accent: '#ff8a1f', needle: '#ffb347', cap: '#2a2014', track: '#2a2216' },
+  { name: 'Néon', mode: 'needle', face: '#04090d', solid: '#04090d', tick: '#8fe9ff', text: '#e6fbff', muted: '#5f8a96', accent: '#2ad4ff', needle: '#2ad4ff', cap: '#0d1a20', track: '#0f1d24' },
+  { name: 'Classique', mode: 'needle', face: '#ebe6dc', solid: '#ebe6dc', tick: '#1a1a1a', text: '#111111', muted: '#6b665e', accent: '#d81e2c', needle: '#d81e2c', cap: '#1a1a1a', track: '#d2ccc0' },
+  { name: 'Carbone', mode: 'needle', face: 'repeating-linear-gradient(45deg, #141416 0px 4px, #1f1f22 4px 8px)', solid: '#18181a', tick: '#ececec', text: '#ffffff', muted: '#9a9aa0', accent: '#ffd400', needle: '#ffd400', cap: '#0e0e10', track: '#2a2a2e' },
+  { name: 'JDM Nuit', mode: 'needle', face: 'radial-gradient(circle at 50% 40%, #1c1545 0%, #07061a 78%)', solid: '#0d0a26', tick: '#cdc8ff', text: '#f3f0ff', muted: '#8a84b8', accent: '#ff4fa3', needle: '#ff4fa3', cap: '#140f30', track: '#1d1840' },
+  { name: 'Digital', mode: 'digital', face: '#020403', solid: '#020403', tick: '#39ff8a', text: '#39ff8a', muted: '#2a7a4c', accent: '#39ff8a', needle: '#39ff8a', cap: '#020403', track: '#0b1a12' },
+  { name: 'Minimal', mode: 'minimal', face: '#0a0a0a', solid: '#0a0a0a', tick: '#555555', text: '#ffffff', muted: '#7a7a7a', accent: '#a78bfa', needle: '#a78bfa', cap: '#0a0a0a', track: '#1c1c1c' },
+  { name: 'Outrun', mode: 'needle', face: 'linear-gradient(180deg, #14082a 0%, #33104a 55%, #7a1d5e 100%)', solid: '#2a0d3e', tick: '#ffc6f0', text: '#ffe8f7', muted: '#c08fd4', accent: '#ff3d9a', needle: '#ffd23f', cap: '#2a0d3e', track: '#3a1a52' },
+  { name: 'Titane', mode: 'needle', face: 'conic-gradient(from 20deg, #2b2c30, #4a4c52, #2b2c30, #45474d, #2b2c30, #4a4c52, #2b2c30)', solid: '#33343a', tick: '#f2f3f5', text: '#ffffff', muted: '#b4b7be', accent: '#4d9fff', needle: '#ff6a2a', cap: '#1c1d20', track: '#24252a' },
+  { name: 'Racing', mode: 'race', face: '#070708', solid: '#070708', tick: '#333333', text: '#ffffff', muted: '#7d7d85', accent: '#ff2a3c', needle: '#ff2a3c', cap: '#070708', track: '#1a1a1d' },
+  { name: 'Radar', mode: 'radar', face: 'radial-gradient(circle, #06140f 0%, #020605 80%)', solid: '#03100b', tick: '#2f8f66', text: '#b8ffdf', muted: '#4fa07e', accent: '#30ffa8', needle: '#30ffa8', cap: '#03100b', track: '#0b2219' }
+];
+const ACCENTS = [
+  { name: 'Auto', c: null }, { name: 'Rouge', c: '#ff2a3c' }, { name: 'Orange', c: '#ff8a1f' }, { name: 'Jaune', c: '#ffd400' },
+  { name: 'Vert', c: '#39ff8a' }, { name: 'Cyan', c: '#2ad4ff' }, { name: 'Bleu', c: '#4d7cff' }, { name: 'Violet', c: '#a78bfa' },
+  { name: 'Rose', c: '#ff4fa3' }, { name: 'Blanc', c: '#f2eee9' }
+];
+const KEY = 'pillarGauge.perso.v1';           // même mémoire que la page Pillar Gauge du site
+
+/* ================== État ================== */
+const S = { idx: 0, theme: 0, acc: 0, needle: 0, lum: 4, order: DEFS.map((_, i) => i), hide: [], styles: [],
+  boot: { screen: -1, lum: 0, style: '', sweep: true }, tab: 'aff', folder: '', saving: false, delArm: '', sweep: null, off: false, drag: null };
+const ok = (x, n) => Number.isInteger(x) && x >= 0 && x < n;
+function load(d) {
+  if (!d || typeof d !== 'object') return;
+  if (Array.isArray(d.styles)) S.styles = d.styles.filter((x) => x && typeof x.id === 'string' && ok(x.theme, THEMES.length) && ok(x.acc, ACCENTS.length))
+    .map((x) => ({ id: x.id, name: String(x.name || 'Style').slice(0, 24), folder: String(x.folder || 'Général').slice(0, 18), theme: x.theme, acc: x.acc, needle: x.needle === 1 ? 1 : 0 })).slice(0, 60);
+  if (Array.isArray(d.order)) S.order = d.order.filter((x) => ok(x, DEFS.length));
+  if (Array.isArray(d.hide)) S.hide = d.hide.filter((x) => ok(x, DEFS.length));
+  if (d.boot && typeof d.boot === 'object') S.boot = { screen: ok(d.boot.screen, DEFS.length) ? d.boot.screen : -1, lum: ok(d.boot.lum, 6) ? d.boot.lum : 0, style: typeof d.boot.style === 'string' ? d.boot.style : '', sweep: d.boot.sweep !== false };
+  const l = d.last || {};
+  if (ok(l.theme, THEMES.length)) S.theme = l.theme;
+  if (ok(l.acc, ACCENTS.length)) S.acc = l.acc;
+  if (l.needle === 0 || l.needle === 1) S.needle = l.needle;
+  if (ok(l.lum, 6) && l.lum > 0) S.lum = l.lum;
+  if (ok(l.idx, DEFS.length)) S.idx = l.idx;
+}
+const data = () => ({ v: 1, styles: S.styles, order: order(), hide: S.hide, boot: S.boot, last: { idx: S.idx, theme: S.theme, acc: S.acc, needle: S.needle, lum: S.lum } });
+function order() { const o = S.order.filter((i, k, a) => ok(i, DEFS.length) && a.indexOf(i) === k); DEFS.forEach((_, i) => { if (o.indexOf(i) < 0) o.push(i); }); return o; }
+function visible() { const v = order().filter((i) => S.hide.indexOf(i) < 0); return v.length ? v : [order()[0]]; }
+function theme() { const t = Object.assign({}, THEMES[S.theme]); const a = ACCENTS[S.acc].c; if (a) { t.accent = a; t.needle = a; if (t.mode === 'digital') t.text = a; } return t; }
+const styleOf = () => ({ theme: S.theme, acc: S.acc, needle: S.needle });
+const same = (a, b) => a.theme === b.theme && a.acc === b.acc && a.needle === b.needle;
+const meta = (x) => THEMES[x.theme].name + ' · ' + (x.acc ? ACCENTS[x.acc].name.toLowerCase() : 'couleur du thème') + ' · aiguille ' + (x.needle ? 'épaisse' : 'fine');
+
+/* ================== Liaison avec le compteur ==================
+   Servie par le compteur (http://192.168.4.1), la page lit et écrit sa configuration :
+     GET  /api/config  → le JSON ci-dessus (data())
+     POST /api/config  ← le même JSON, à appliquer et garder en mémoire
+     GET  /api/live    → { rpm, kmh, eau, huile, iat, tps, batt, gx, gy } (valeurs réelles, facultatif)
+   Sans compteur, tout reste sur cet écran et l'aperçu tourne sur une simulation. */
+const API = { online: false, live: null };
+const local = !/^(https?:)$/.test(location.protocol) || /github\.io$|claude\.ai$|localhost$/.test(location.hostname) ? false : true;
+function setLink(on, txt) { const el = document.getElementById('link'); el.classList.toggle('on', on); el.querySelector('span').textContent = txt; }
+async function apiGet() {
+  if (!local) { setLink(false, 'Aperçu · hors compteur'); return; }
+  try { const r = await fetch('/api/config', { cache: 'no-store' }); if (!r.ok) { API.noApi = true; setLink(false, 'Réglages gardés sur cet écran'); return; } load(await r.json()); API.online = true; setLink(true, 'Compteur connecté'); }
+  catch (e) { API.online = false; setLink(false, 'Compteur introuvable'); }
+}
+let pushT = 0;
+function save() {
+  const js = JSON.stringify(data());
+  try { localStorage.setItem(KEY, js); } catch (e) {}
+  if (!local || API.noApi) return;
+  clearTimeout(pushT);
+  pushT = setTimeout(() => {
+    fetch('/api/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: js })
+      .then((r) => { API.online = r.ok; setLink(r.ok, r.ok ? 'Compteur connecté' : 'Envoi refusé'); })
+      .catch(() => { API.online = false; setLink(false, 'Compteur introuvable'); });
+  }, 250);
+}
+function pollLive() {
+  if (!local) return;
+  let wait = 200;
+  fetch('/api/live', { cache: 'no-store' }).then((r) => { if (r.status === 404) wait = 0; return r.ok ? r.json() : null; }).then((d) => { API.live = d && typeof d.rpm === 'number' ? d : null; }).catch(() => { API.live = null; wait = 3000; })
+    .finally(() => { if (wait) setTimeout(pollLive, wait); });
+}
+
+/* ================== Simulation (comme sur le site) ================== */
+let simT = 0, trail = [], gmax = 0, sim = {};
+function simulate(t) {
+  const p = (t % 9) / 9; let rpm, kmh, tps;
+  if (p < 0.5) { const k = p / 0.5; rpm = 1500 + 5950 * k * k; kmh = 20 + 100 * k; tps = Math.min(100, 30 + 140 * k); }
+  else if (p < 0.6) { const k = (p - 0.5) / 0.1; rpm = 7450 - 6450 * k; kmh = 120 - 10 * k; tps = 0; }
+  else { rpm = 950 + 40 * Math.sin(t * 9); kmh = Math.max(0, 110 - (p - 0.6) / 0.4 * 110); tps = 0; }
+  let gy; if (p < 0.5) gy = 0.38 - 0.25 * (p / 0.5); else if (p < 0.6) gy = -0.95 + 0.15 * Math.sin(t * 7); else gy = -0.08 + 0.05 * Math.sin(t * 3);
+  const gx = 0.95 * Math.sin(t * 0.8) * Math.abs(Math.sin(t * 0.23)) + 0.03 * Math.sin(t * 11);
+  return { rpm, kmh, tps, eau: 88 + 2 * Math.sin(t / 6), huile: 96 + 4 * Math.sin(t / 9) + Math.min(8, rpm / 900), iat: 31 + 3 * Math.sin(t / 7), batt: 14.1 + 0.08 * Math.sin(t * 1.3), gx, gy };
+}
+
+/* ================== Cadran ================== */
+function face() {
+  const g = DEFS[S.idx], th = theme(); const isG = g.special === 'g'; const mode = isG ? 'g' : th.mode;
+  const isNeedle = mode === 'needle', showTicks = mode === 'needle' || mode === 'radar';
+  const v = isG ? Math.hypot(sim.gx || 0, sim.gy || 0) : (S.sweep !== null ? g.min + (g.max - g.min) * S.sweep : sim[g.key]);
+  const span = g.max - g.min; const frac = (x) => (Math.min(g.max, Math.max(g.min, x)) - g.min) / span; const ang = (x) => -135 + 270 * frac(x);
+  const fr = frac(v), pdeg = (270 * fr).toFixed(1), rdeg = g.red !== null ? (270 * frac(g.red)).toFixed(1) : '270';
+  let h = '';
+  const ringMask = th.mode === 'digital' ? 'radial-gradient(circle closest-side, transparent 80%, #000 80.5%, #000 93%, transparent 93.5%)'
+    : th.mode === 'minimal' ? 'radial-gradient(circle closest-side, transparent 91%, #000 91.5%, #000 93.5%, transparent 94%)'
+    : 'radial-gradient(circle closest-side, transparent 87.5%, #000 88%, #000 93%, transparent 93.5%)';
+  const full = 'left:0;top:0;width:300px;height:300px;border-radius:50%;';
+  if (mode !== 'race' && !isG) h += '<div style="' + full + 'background:conic-gradient(from -135deg,' + th.accent + ' 0deg ' + pdeg + 'deg,' + th.track + ' ' + pdeg + 'deg 270deg,transparent 270deg 360deg);-webkit-mask:' + ringMask + ';mask:' + ringMask + '"></div>';
+  if (mode === 'digital') h += '<div style="' + full + 'background:repeating-conic-gradient(from -135deg,' + th.solid + ' 0deg 2.2deg,transparent 2.2deg 9deg);-webkit-mask:' + ringMask + ';mask:' + ringMask + '"></div>';
+  if (mode === 'radar') h += '<div style="' + full + 'background:conic-gradient(from -135deg,' + th.accent + '55 0deg ' + pdeg + 'deg,transparent ' + pdeg + 'deg 360deg);-webkit-mask:radial-gradient(circle closest-side,#000 86%,transparent 86.5%);mask:radial-gradient(circle closest-side,#000 86%,transparent 86.5%)"></div><div style="' + full + 'background:repeating-radial-gradient(circle,transparent 0 31px,rgba(48,255,168,.18) 31px 32px)"></div>';
+  if (mode === 'race') for (let i = 0; i < 15; i++) {
+    const a = (-120 + i * 240 / 14) * Math.PI / 180, on = i < Math.round(fr * 15), col = i < 9 ? '#39ff8a' : i < 12 ? '#ffd400' : th.accent;
+    h += '<div style="left:' + (150 + 118 * Math.sin(a) - 8).toFixed(1) + 'px;top:' + (150 - 118 * Math.cos(a) - 8).toFixed(1) + 'px;width:16px;height:16px;border-radius:50%;background:' + (on ? col : '#1b1b1f') + ';box-shadow:' + (on ? '0 0 10px ' + col : 'none') + '"></div>';
+  }
+  if (isG) {
+    const GS = 80, cl = (x) => Math.max(-1.5, Math.min(1.5, x)), m = th.muted;
+    h += '<div style="left:30px;top:20px;width:240px;height:240px;border-radius:50%;border:1px solid ' + m + '"></div><div style="left:70px;top:60px;width:160px;height:160px;border-radius:50%;border:1px solid ' + m + '"></div><div style="left:110px;top:100px;width:80px;height:80px;border-radius:50%;border:1px dashed ' + m + '"></div>'
+      + '<div style="left:30px;top:140px;width:240px;height:1px;background:' + m + ';opacity:.6"></div><div style="left:150px;top:20px;width:1px;height:240px;background:' + m + ';opacity:.6"></div>';
+    trail.forEach((q, i) => { h += '<div style="left:' + (150 + cl(q[0]) * GS - 3).toFixed(1) + 'px;top:' + (140 - cl(q[1]) * GS - 3).toFixed(1) + 'px;width:6px;height:6px;border-radius:50%;background:' + th.accent + ';opacity:' + ((i + 1) / trail.length * .6).toFixed(2) + '"></div>'; });
+    const gx = sim.gx || 0, gy = sim.gy || 0;
+    h += '<div style="left:' + (150 + cl(gx) * GS - 9).toFixed(1) + 'px;top:' + (140 - cl(gy) * GS - 9).toFixed(1) + 'px;width:18px;height:18px;border-radius:50%;background:' + th.accent + ';box-shadow:0 0 0 3px rgba(0,0,0,.5),0 0 18px ' + th.accent + '"></div>'
+      + '<div style="left:36px;top:206px;font:11px/1.5 var(--m);color:' + m + '">' + (gx >= 0 ? 'D ' : 'G ') + Math.abs(gx).toFixed(2) + '<br>' + (gy >= 0 ? 'ACC ' : 'FREIN ') + Math.abs(gy).toFixed(2) + '</div>'
+      + '<div style="right:36px;top:206px;text-align:right;font:11px/1.5 var(--m);color:' + m + '">MAX<br>' + gmax.toFixed(2) + '</div>';
+  }
+  if (g.red !== null && (isNeedle || mode === 'radar')) h += '<div style="' + full + 'opacity:.5;background:conic-gradient(from -135deg,transparent 0deg ' + rdeg + 'deg,' + th.accent + ' ' + rdeg + 'deg 270deg,transparent 270deg 360deg);-webkit-mask:radial-gradient(circle closest-side,transparent 78%,#000 78.5%,#000 86%,transparent 86.5%);mask:radial-gradient(circle closest-side,transparent 78%,#000 78.5%,#000 86%,transparent 86.5%)"></div>';
+  const n = Math.round(span / g.major * g.minor);
+  for (let i = 0; showTicks && i <= n; i++) {
+    const val = g.min + i * g.major / g.minor, major = i % g.minor === 0, w = major ? 3 : 1.5;
+    h += '<div class="gtick" style="width:' + w + 'px;height:' + (major ? 15 : 8) + 'px;margin-left:' + (-w / 2) + 'px;background:' + (g.red !== null && val >= g.red ? th.accent : th.tick) + ';transform:rotate(' + ang(val).toFixed(2) + 'deg) translateY(-128px)"></div>';
+  }
+  for (let val = g.min; isNeedle && val <= g.max + 1e-9; val += g.step) {
+    const a = ang(val) * Math.PI / 180;
+    h += '<div style="left:' + (150 + 96 * Math.sin(a)).toFixed(1) + 'px;top:' + (150 - 96 * Math.cos(a)).toFixed(1) + 'px;transform:translate(-50%,-50%);font:500 15px/1 var(--f);color:' + th.text + '">' + g.lab(Math.round(val * 100) / 100) + '</div>';
+  }
+  const nt = isG ? 30 : isNeedle || mode === 'radar' ? 96 : 84;
+  const vs = isG ? 22 : isNeedle ? 34 : mode === 'radar' ? 38 : mode === 'race' ? 64 : mode === 'digital' ? 58 : 66;
+  const vt = isG ? 236 : isNeedle ? 188 : mode === 'radar' ? 196 : mode === 'race' ? 116 : mode === 'digital' ? 118 : 112;
+  const ut = isG ? 262 : isNeedle ? 228 : mode === 'radar' ? 240 : 190;
+  const vf = mode === 'minimal' ? 'var(--f)' : 'var(--m)';
+  h += '<div style="left:0;right:0;top:' + nt + 'px;text-align:center;font-size:12px;letter-spacing:2px;color:' + th.muted + '">' + g.name.toUpperCase() + '</div>'
+    + '<div style="left:0;right:0;top:' + vt + 'px;text-align:center;font:400 ' + vs + 'px/1 ' + vf + ';color:' + th.text + ';text-shadow:0 0 10px ' + th.needle + '88">' + g.fmt(v) + '</div>'
+    + '<div style="left:0;right:0;top:' + ut + 'px;text-align:center;font-size:12px;color:' + th.muted + '">' + g.unit + '</div>';
+  if (isNeedle || mode === 'radar') {
+    const nw = mode === 'radar' ? 2 : (S.needle === 0 ? 3 : 6);
+    h += '<div style="left:50%;top:32px;width:' + nw + 'px;height:138px;margin-left:' + (-nw / 2) + 'px;border-radius:3px;background:' + th.needle + ';box-shadow:0 0 8px ' + th.needle + '88;transform-origin:50% 118px;transform:rotate(' + ang(v).toFixed(2) + 'deg)"></div>'
+      + '<div style="left:139px;top:139px;width:22px;height:22px;border-radius:50%;background:' + th.cap + ';box-shadow:0 0 0 2px ' + th.needle + '"></div>';
+  }
+  h += '<div style="left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:7px">' + visible().map((i) => '<div style="position:static;width:6px;height:6px;border-radius:50%;background:' + (i === S.idx ? th.accent : th.muted + '66') + '"></div>').join('') + '</div>';
+  if (!isG && g.red !== null && v >= g.red) h += '<div class="blink" style="left:3px;top:3px;width:294px;height:294px;border-radius:50%;border:5px solid ' + th.accent + ';box-shadow:0 0 18px ' + th.accent + ',inset 0 0 18px ' + th.accent + '"></div>';
+  const f = document.getElementById('face'); f.style.background = th.face; f.innerHTML = h;
+  document.getElementById('dim').style.opacity = S.off ? 1 : ((5 - S.lum) * 0.16).toFixed(2);
+  document.documentElement.style.setProperty('--g', th.accent);
+  document.getElementById('gname').textContent = g.name;
+}
+function fit() { const b = document.getElementById('bezel').getBoundingClientRect(); const k = b.width * 0.86 / 300; document.getElementById('scaler').style.transform = 'scale(' + k + ') translate(-150px,-150px)'; }
+
+/* ================== Actions ================== */
+function step(d) { const v = visible(); let p = v.indexOf(S.idx); p = p < 0 ? 0 : (p + d + v.length) % v.length; S.idx = v[p]; changed(false); }
+function setLum(l) { S.lum = l; changed(false); lumBar(); }
+function changed(panel) { save(); face(); if (panel !== false) render(); }
+let swr = 0, swt = 0;
+function sweep() {
+  cancelAnimationFrame(swr); const t0 = performance.now(), D = 1500; const ease = (x) => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+  const go = () => { const t = (performance.now() - t0) / D; if (t >= 1) { S.sweep = null; face(); return; } S.sweep = t < .45 ? ease(t / .45) : t < .55 ? 1 : ease((1 - t) / .45); face(); swr = requestAnimationFrame(go); };
+  go();
+}
+function bootState() {
+  const b = S.boot; const st = b.style ? S.styles.find((x) => x.id === b.style) : null;
+  if (st) { S.theme = st.theme; S.acc = st.acc; S.needle = st.needle; }
+  if (b.lum) S.lum = b.lum;
+  const v = visible(); const want = b.screen >= 0 ? b.screen : S.idx; S.idx = v.indexOf(want) >= 0 ? want : v[0];
+}
+function powerOn() {
+  clearTimeout(swt); cancelAnimationFrame(swr); S.sweep = null; S.off = true; face();
+  swt = setTimeout(() => { S.off = false; bootState(); changed(); lumBar(); if (S.boot.sweep) swt = setTimeout(sweep, 250); }, 650);
+}
+
+/* ================== Panneau de réglages ================== */
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const chip = (on, label, act, extra) => '<button class="chip" aria-pressed="' + on + '" data-a="' + act + '"' + (extra || '') + '>' + label + '</button>';
+function render() {
+  document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-selected', b.dataset.t === S.tab));
+  const el = document.getElementById('body'); let h = '';
+  if (S.tab === 'aff') {
+    h += '<div class="blk"><div class="lab">Thème</div><div class="grid">' + THEMES.map((t, i) => {
+      const ac = ACCENTS[S.acc].c || t.accent; const needle = t.mode === 'needle';
+      return '<button class="th" aria-pressed="' + (i === S.theme) + '" data-a="theme" data-i="' + i + '"><div class="mini" style="background:' + t.face + ';box-shadow:0 0 0 3px #3a3a3f,0 0 14px ' + ac + '55,inset 0 0 0 3px ' + (needle ? 'transparent' : ac) + ';color:' + (t.mode === 'digital' ? ac : t.text) + '">' + (needle ? '<div class="nd" style="background:' + ac + '"></div>' : '88') + '</div>' + t.name + '</button>';
+    }).join('') + '</div></div>';
+    h += '<div class="blk"><div class="lab">Couleur</div><div class="chips">' + ACCENTS.map((c, i) => {
+      const col = c.c || THEMES[S.theme].accent; const on = i === S.acc;
+      return '<button class="sw" aria-label="' + c.name + '" aria-pressed="' + on + '" data-a="acc" data-i="' + i + '" style="background:' + (c.c || 'conic-gradient(' + col + ',#ece7e2,' + col + ')') + ';box-shadow:' + (on ? '0 0 0 3px #141316,0 0 0 5px ' + col + ',0 0 16px ' + col : '0 0 0 1px rgba(255,255,255,.15)') + '">' + (c.c ? '' : 'Auto') + '</button>';
+    }).join('') + '</div></div>';
+    h += '<div class="blk"><div class="lab">Aiguille</div><div class="chips">' + chip(S.needle === 0, 'Fine', 'needle', ' data-i="0"') + chip(S.needle === 1, 'Épaisse', 'needle', ' data-i="1"') + '</div></div>';
+    h += '<div class="blk"><button class="btn acc" data-a="gosave">+ Enregistrer comme style</button></div>';
+  }
+  if (S.tab === 'sty') {
+    const folders = []; S.styles.forEach((x) => { if (folders.indexOf(x.folder) < 0) folders.push(x.folder); }); folders.sort((a, b) => a.localeCompare(b, 'fr'));
+    const f = folders.indexOf(S.folder) >= 0 ? S.folder : ''; const cur = styleOf();
+    if (S.saving) {
+      h += '<div class="form"><label class="lab" style="margin:0">Nom<input class="in" id="sName" maxlength="24" value="' + esc('Style ' + (S.styles.length + 1)) + '" autocomplete="off"></label>'
+        + '<label class="lab" style="margin:0">Dossier<input class="in" id="sFolder" list="dossiers" maxlength="18" value="' + esc(f || folders[0] || 'Général') + '" autocomplete="off"></label>'
+        + '<datalist id="dossiers">' + folders.map((x) => '<option value="' + esc(x) + '"></option>').join('') + '</datalist>'
+        + '<div class="chips"><button class="btn acc" data-a="dosave">Enregistrer</button><button class="btn" data-a="nosave">Annuler</button></div></div>';
+    } else h += '<div class="blk" style="margin-bottom:14px"><button class="btn acc" data-a="opensave">+ Enregistrer le réglage actuel</button></div>';
+    if (!S.styles.length) h += '<div class="empty">Aucun style enregistré pour l’instant.</div>';
+    else {
+      h += '<div class="chips" style="margin-bottom:14px">' + chip(!f, 'Tous · ' + S.styles.length, 'folder', ' data-f=""') + folders.map((x) => chip(f === x, esc(x) + ' · ' + S.styles.filter((y) => y.folder === x).length, 'folder', ' data-f="' + esc(x) + '"')).join('') + '</div>';
+      S.styles.filter((x) => !f || x.folder === f).forEach((x) => {
+        const t = THEMES[x.theme], col = ACCENTS[x.acc].c || t.accent, on = same(x, cur), star = S.boot.style === x.id, armed = S.delArm === x.id;
+        const needleVis = t.mode !== 'digital' && t.mode !== 'race';
+        h += '<div class="row' + (on ? ' on' : '') + '"><button class="rmain" data-a="apply" data-id="' + x.id + '" aria-label="Appliquer ' + esc(x.name) + '">'
+          + '<div class="mini" style="width:46px;height:46px;flex:none;background:' + t.face + ';box-shadow:0 0 0 3px #3a3a3f,0 0 12px ' + col + '55,inset 0 0 0 2px ' + (t.mode === 'needle' ? 'transparent' : col) + '">' + (needleVis ? '<div class="nd" style="top:5px;height:18px;transform-origin:50% 17px;width:' + (x.needle ? 4 : 2) + 'px;margin-left:' + (x.needle ? -2 : -1) + 'px;background:' + col + '"></div>' : '') + '</div>'
+          + '<div class="rt"><b>' + esc(x.name) + '</b><small>' + (f ? '' : esc(x.folder) + ' · ') + meta(x) + '</small></div></button>'
+          + '<button class="ic' + (star ? ' on' : '') + '" data-a="star" data-id="' + x.id + '" aria-label="' + (star ? 'Retirer du démarrage' : 'Utiliser au démarrage') + '">★</button>'
+          + '<button class="ic' + (armed ? ' warn' : '') + '" data-a="del" data-id="' + x.id + '" aria-label="' + (armed ? 'Confirmer la suppression' : 'Supprimer') + '">' + (armed ? 'Supprimer' : '✕') + '</button></div>';
+      });
+    }
+  }
+  if (S.tab === 'dem') {
+    const v = visible(); const scr = S.boot.screen < 0 || v.indexOf(S.boot.screen) < 0 ? -1 : S.boot.screen;
+    h += '<div class="blk"><div class="lab">Écran affiché</div><div class="chips">' + chip(scr < 0, 'Dernier affiché', 'bscreen', ' data-i="-1"') + v.map((i) => chip(scr === i, DEFS[i].name, 'bscreen', ' data-i="' + i + '"')).join('') + '</div></div>';
+    h += '<div class="blk"><div class="lab">Luminosité</div><div class="chips">' + [0, 1, 2, 3, 4, 5].map((l) => chip((S.boot.lum || 0) === l, l ? String(l) : 'Dernière', 'blum', ' data-i="' + l + '" style="min-width:54px"')).join('') + '</div></div>';
+    const sid = S.styles.some((x) => x.id === S.boot.style) ? S.boot.style : '';
+    h += '<div class="blk"><div class="lab">Style</div><div class="chips">' + chip(!sid, 'Dernier réglage', 'bstyle', ' data-id=""') + S.styles.map((x) => chip(sid === x.id, '★ ' + esc(x.name), 'bstyle', ' data-id="' + x.id + '"')).join('') + '</div></div>';
+    h += '<div class="blk"><button class="tog" role="switch" aria-checked="' + S.boot.sweep + '" data-a="bsweep"><span>Balayage de l’aiguille</span><i></i></button>'
+      + '<button class="btn" data-a="test" style="margin-top:8px">Tester l’allumage</button></div>';
+  }
+  if (S.tab === 'jau') {
+    const o = order(), v = visible();
+    h += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div class="lab" style="margin:0">' + v.length + ' / ' + o.length + ' dans le défilement</div><button class="btn" data-a="reset" style="min-height:42px">Ordre d’origine</button></div><div id="ordl">';
+    o.forEach((d, k) => {
+      const off = S.hide.indexOf(d) >= 0, dg = S.drag && S.drag.pos === k;
+      h += '<div class="ord' + (d === S.idx ? ' cur' : '') + (off ? ' off' : '') + (dg ? ' drag' : '') + '" style="' + (dg ? 'transform:translateY(' + S.drag.dy.toFixed(1) + 'px) scale(1.02)' : '') + '">'
+        + '<button class="hd" data-grab="' + k + '" aria-label="Déplacer ' + DEFS[d].name + '">⠿</button><div class="num">' + String(k + 1).padStart(2, '0') + '</div>'
+        + '<button class="oname" data-a="show" data-i="' + d + '">' + DEFS[d].name + '</button>'
+        + '<button class="ar" data-a="mv" data-k="' + k + '" data-d="-1" aria-label="Monter ' + DEFS[d].name + '"' + (k === 0 ? ' disabled' : '') + '>↑</button>'
+        + '<button class="ar" data-a="mv" data-k="' + k + '" data-d="1" aria-label="Descendre ' + DEFS[d].name + '"' + (k === o.length - 1 ? ' disabled' : '') + '>↓</button>'
+        + '<button class="ic" data-a="eye" data-i="' + d + '" aria-label="' + (off ? 'Afficher ' : 'Masquer ') + DEFS[d].name + '" style="width:44px;height:44px;color:' + (off ? '#6f6873' : '#d6d0d9') + '">'
+        + (off ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1"/><path d="M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/></svg>'
+          : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.6-7 10-7s10 7 10 7s-3.6 7-10 7s-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>') + '</button></div>';
+    });
+    h += '</div>';
+  }
+  el.innerHTML = h;
+}
+function lumBar() {
+  document.getElementById('lum').innerHTML = [1, 2, 3, 4, 5].map((l) => '<button aria-pressed="' + (S.lum === l) + '" data-l="' + l + '" aria-label="Luminosité ' + l + '">' + l + '</button>').join('');
+}
+function doSave() {
+  const name = ((document.getElementById('sName') || {}).value || '').trim() || 'Style ' + (S.styles.length + 1);
+  const folder = (((document.getElementById('sFolder') || {}).value || '').trim() || 'Général').slice(0, 18);
+  const ex = S.styles.find((x) => x.name.toLowerCase() === name.toLowerCase() && x.folder === folder);
+  if (ex) Object.assign(ex, styleOf()); else S.styles.push(Object.assign({ id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: name.slice(0, 24), folder }, styleOf()));
+  S.styles = S.styles.slice(-60); S.saving = false; if (S.folder && S.folder !== folder) S.folder = folder; changed();
+}
+let delT = 0;
+document.getElementById('body').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a, i = +b.dataset.i, id = b.dataset.id;
+  if (a === 'theme') { S.theme = i; changed(); }
+  else if (a === 'acc') { S.acc = i; changed(); }
+  else if (a === 'needle') { S.needle = i; changed(); }
+  else if (a === 'gosave') { S.tab = 'sty'; S.saving = true; render(); }
+  else if (a === 'opensave') { S.saving = true; render(); const n = document.getElementById('sName'); if (n) n.select(); }
+  else if (a === 'nosave') { S.saving = false; render(); }
+  else if (a === 'dosave') doSave();
+  else if (a === 'folder') { S.folder = b.dataset.f; render(); }
+  else if (a === 'apply') { const x = S.styles.find((y) => y.id === id); if (x) { S.theme = x.theme; S.acc = x.acc; S.needle = x.needle; S.delArm = ''; changed(); } }
+  else if (a === 'star') { S.boot.style = S.boot.style === id ? '' : id; changed(); }
+  else if (a === 'del') {
+    clearTimeout(delT);
+    if (S.delArm !== id) { S.delArm = id; render(); delT = setTimeout(() => { S.delArm = ''; render(); }, 3000); return; }
+    S.styles = S.styles.filter((x) => x.id !== id); if (S.boot.style === id) S.boot.style = ''; S.delArm = ''; changed();
+  }
+  else if (a === 'bscreen') { S.boot.screen = i; changed(); }
+  else if (a === 'blum') { S.boot.lum = i; changed(); }
+  else if (a === 'bstyle') { S.boot.style = id; changed(); }
+  else if (a === 'bsweep') { S.boot.sweep = !S.boot.sweep; changed(); }
+  else if (a === 'test') powerOn();
+  else if (a === 'reset') { S.order = DEFS.map((_, k) => k); S.hide = []; changed(); }
+  else if (a === 'show') { S.hide = S.hide.filter((x) => x !== i); S.idx = i; changed(); }
+  else if (a === 'mv') { const k = +b.dataset.k, to = k + +b.dataset.d, o = order(); if (to < 0 || to >= o.length) return; const m = o.splice(k, 1)[0]; o.splice(to, 0, m); S.order = o; changed(); }
+  else if (a === 'eye') {
+    if (S.hide.indexOf(i) >= 0) S.hide = S.hide.filter((x) => x !== i);
+    else { if (visible().length <= 1) return; S.hide = S.hide.concat([i]); if (S.idx === i) S.idx = visible()[0]; }
+    changed();
+  }
+});
+document.getElementById('body').addEventListener('keydown', (e) => {
+  if (e.target.id === 'sName' || e.target.id === 'sFolder') { if (e.key === 'Enter') { e.preventDefault(); doSave(); } else if (e.key === 'Escape') { S.saving = false; render(); } }
+});
+/* glisser-déposer de l'ordre des jauges */
+document.getElementById('body').addEventListener('pointerdown', (e) => {
+  const hd = e.target.closest('[data-grab]'); if (!hd || (e.button !== undefined && e.button !== 0)) return;
+  e.preventDefault(); const STEP = 62; let pos = +hd.dataset.grab, y0 = e.clientY;
+  S.drag = { pos, dy: 0 }; render();
+  const mv = (ev) => {
+    let dy = ev.clientY - y0; const o = order(); const to = Math.max(0, Math.min(o.length - 1, pos + Math.round(dy / STEP)));
+    if (to !== pos) { const m = o.splice(pos, 1)[0]; o.splice(to, 0, m); S.order = o; y0 += (to - pos) * STEP; pos = to; dy = ev.clientY - y0; face(); }
+    S.drag = { pos, dy }; render();
+  };
+  const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); S.drag = null; changed(); };
+  window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+});
+document.getElementById('tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (!b) return; S.tab = b.dataset.t; S.saving = false; render(); try { localStorage.setItem(KEY + '.tab', S.tab); } catch (x) {} });
+document.getElementById('lum').addEventListener('click', (e) => { const b = e.target.closest('[data-l]'); if (b) setLum(+b.dataset.l); });
+document.getElementById('prev').onclick = () => step(-1);
+document.getElementById('next').onclick = () => step(1);
+/* glisser sur le cadran pour changer de jauge, comme sur le compteur */
+(() => { const f = document.getElementById('face'); let x0 = null;
+  f.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+  f.addEventListener('pointerup', (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (dx < -30) step(1); else if (dx > 30) step(-1); });
+  f.addEventListener('pointercancel', () => { x0 = null; });
+})();
+document.addEventListener('keydown', (e) => { if (e.target.tagName === 'INPUT') return; if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); });
+
+/* ================== Démarrage ================== */
+try { load(JSON.parse(localStorage.getItem(KEY) || 'null')); } catch (e) {}
+try { const t = localStorage.getItem(KEY + '.tab'); if (t && /^(aff|sty|dem|jau)$/.test(t)) S.tab = t; } catch (e) {}
+apiGet().then(() => { bootState(); render(); lumBar(); face(); if (S.boot.sweep) setTimeout(sweep, 400); });
+render(); lumBar(); sim = simulate(0); fit(); face();
+window.addEventListener('resize', fit);
+try { new ResizeObserver(fit).observe(document.getElementById('bezel')); } catch (e) {}
+setInterval(() => {
+  simT += 0.12; const sm = API.live || simulate(simT);
+  trail = trail.concat([[sm.gx || 0, sm.gy || 0]]).slice(-16); gmax = Math.max(gmax, Math.hypot(sm.gx || 0, sm.gy || 0)); sim = sm;
+  if (S.sweep === null) face();
+}, 120);
+pollLive();
+})();
+</script>
+</body>
+</html>
