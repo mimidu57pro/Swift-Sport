@@ -942,12 +942,15 @@ if(window.__DCF&&window.__DCF[id])return done();var el=document.createElement('s
 <div style="position: absolute; left: 0; top: 0; width: 300px; height: 300px; border-radius: 50%; background: #000; opacity: {{gDim}}; pointer-events: none; transition: opacity .3s ease"></div>
 <button onPointerDown="{{gDown}}" onPointerMove="{{gMove}}" onPointerUp="{{gUp}}" onPointerLeave="{{gCancel}}" onPointerCancel="{{gCancel}}" onContextMenu="{{noCtx}}" onKeyDown="{{gKey}}" aria-label="Écran du compteur : glissez ou flèches gauche et droite pour changer de jauge, appui long ou Entrée pour le menu" style="position: absolute; left: 0; top: 0; width: 300px; height: 300px; border-radius: 50%; border: 0; padding: 0; background: transparent; cursor: grab"></button>
 <sc-if value="{{gMenu}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; left: 0; top: 0; width: 300px; height: 300px; border-radius: 50%; background: rgba(6,6,8,.9); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px">
+<div style="position: absolute; left: 0; top: 0; width: 300px; height: 300px; border-radius: 50%; background: rgba(6,6,8,.9); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
 <div style="font-size: 12px; letter-spacing: 3px; color: #8f8794">RÉGLAGES</div>
-<div style="display: flex; align-items: center; gap: 10px"><button onClick="{{gLumDown}}" aria-label="Baisser la luminosité" style="width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; font-size: 18px; cursor: pointer">−</button><div style="width: 110px; text-align: center; font-size: 14px; color: #ece7e2">Lum. {{gLum}}/5</div><button onClick="{{gLumUp}}" aria-label="Augmenter la luminosité" style="width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; font-size: 18px; cursor: pointer">+</button></div>
-<div style="display: flex; align-items: center; gap: 10px"><button onClick="{{gThemePrev}}" aria-label="Thème précédent" style="width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; font-size: 16px; cursor: pointer">‹</button><div style="width: 110px; text-align: center; font-size: 14px; color: var(--g)">{{gThemeName}}</div><button onClick="{{gThemeNext}}" aria-label="Thème suivant" style="width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; font-size: 16px; cursor: pointer">›</button></div>
-<div style="display: flex; align-items: center; gap: 10px"><button onClick="{{gAccPrev}}" aria-label="Couleur précédente" style="width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; font-size: 16px; cursor: pointer">‹</button><div style="width: 110px; text-align: center; font-size: 14px; color: var(--g)">Couleur {{gAccName}}</div><button onClick="{{gAccNext}}" aria-label="Couleur suivante" style="width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; font-size: 16px; cursor: pointer">›</button></div>
-<div style="display: flex; align-items: center; gap: 10px"><button onClick="{{gNeedleToggle}}" aria-label="Changer l'aiguille" style="width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; font-size: 16px; cursor: pointer">‹</button><div style="width: 110px; text-align: center; font-size: 14px; color: #ece7e2">Aiguille {{gNeedleName}}</div><button onClick="{{gNeedleToggle}}" aria-label="Changer l'aiguille" style="width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; font-size: 16px; cursor: pointer">›</button></div>
+<div style="display: flex; align-items: center; gap: 10px"><button onClick="{{gLumDown}}" aria-label="Baisser la luminosité" style="width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; font-size: 18px; cursor: pointer">−</button><div style="width: 104px; text-align: center; font-size: 13px; color: #ece7e2">Lum. {{gLum}}/5</div><button onClick="{{gLumUp}}" aria-label="Augmenter la luminosité" style="width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; font-size: 18px; cursor: pointer">+</button></div>
+<div style="display: flex; align-items: center; gap: 10px"><button onClick="{{gThemePrev}}" aria-label="Thème précédent" style="width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; font-size: 16px; cursor: pointer">‹</button><div style="width: 104px; text-align: center; font-size: 13px; color: var(--g)">{{gThemeName}}</div><button onClick="{{gThemeNext}}" aria-label="Thème suivant" style="width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; font-size: 16px; cursor: pointer">›</button></div>
+<div style="display: flex; align-items: center; gap: 10px"><button onClick="{{gAccPrev}}" aria-label="Couleur précédente" style="width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; font-size: 16px; cursor: pointer">‹</button><div style="width: 104px; text-align: center; font-size: 13px; color: var(--g)">Couleur {{gAccName}}</div><button onClick="{{gAccNext}}" aria-label="Couleur suivante" style="width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; font-size: 16px; cursor: pointer">›</button></div>
+<div style="display: flex; align-items: center; gap: 10px"><button onClick="{{gNeedleToggle}}" aria-label="Changer l'aiguille" style="width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; font-size: 16px; cursor: pointer">‹</button><div style="width: 104px; text-align: center; font-size: 13px; color: #ece7e2">Aiguille {{gNeedleName}}</div><button onClick="{{gNeedleToggle}}" aria-label="Changer l'aiguille" style="width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; font-size: 16px; cursor: pointer">›</button></div>
+<sc-if value="{{gMenuStyles}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 10px"><button onClick="{{gStylePrev}}" aria-label="Style enregistré précédent" style="width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; font-size: 16px; cursor: pointer">‹</button><div style="width: 104px; text-align: center; font-size: 13px; color: var(--g); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{gMenuStyleName}}</div><button onClick="{{gStyleNext}}" aria-label="Style enregistré suivant" style="width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; font-size: 16px; cursor: pointer">›</button></div>
+</sc-if>
 <button onClick="{{gClose}}" style="margin-top: 4px; min-height: 36px; padding: 0 20px; border-radius: 999px; border: 0; background: #ece7e2; color: #0a090b; font: 500 14px 'Space Grotesk', sans-serif; cursor: pointer">Fermer</button>
 </div>
 </sc-if>
@@ -999,6 +1002,130 @@ if(window.__DCF&&window.__DCF[id])return done();var el=document.createElement('s
 <p style="margin: 22px auto 0; max-width: 560px; font-size: 16px; line-height: 1.6; color: #a8a1ab">Sur le site de réglage, chaque détail se change : couleurs, épaisseur et teinte de l'aiguille, plage de chaque jauge, seuil de la zone rouge.</p>
 </section>
 
+<section id="g-perso" style="max-width: 1120px; margin: 0 auto; padding: 110px 20px 0">
+<style>
+.gperso{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1060px){.gperso{grid-template-columns:repeat(2,minmax(0,1fr))}.gperso>.gpcard:first-child{grid-column:1/-1}}
+@media (max-width:720px){.gperso{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.gpactive{display:none}}
+.gpcard{border-radius:22px;background:#141316;border:1px solid #242127;padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.gpbtn{min-height:42px;padding:0 18px;border-radius:999px;cursor:pointer;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#ece7e2;font:500 14px 'Space Grotesk',sans-serif;transition:background .2s,border-color .2s}
+.gpbtn:hover{background:rgba(255,255,255,.12)}
+.gpacc{background:var(--g);border-color:transparent;color:#0a090b}
+.gpacc:hover{background:color-mix(in srgb,var(--g) 85%,#fff)}
+.gpchip{min-height:36px;padding:0 14px;border-radius:999px;cursor:pointer;font:500 13px 'Space Grotesk',sans-serif;transition:background .2s,border-color .2s,color .2s}
+.gpicon{width:38px;height:38px;flex:none;border-radius:50%;cursor:pointer;background:transparent;border:1px solid rgba(255,255,255,.12);color:#b3acb6;font:500 15px 'Space Grotesk',sans-serif;display:flex;align-items:center;justify-content:center;padding:0;transition:background .2s,color .2s,border-color .2s}
+.gpicon:hover{background:rgba(255,255,255,.08);color:#ece7e2}
+.gpin{width:100%;min-height:42px;box-sizing:border-box;border-radius:12px;border:1px solid #2f2b33;background:#0e0d10;color:#ece7e2;padding:0 12px;font:15px 'Space Grotesk',sans-serif;margin-top:6px}
+.gpin:focus{outline:none;border-color:var(--g)}
+.gplab{font-size:12px;letter-spacing:2px;color:#8f8794;text-transform:uppercase}
+.gpbtn:focus-visible,.gpchip:focus-visible,.gpicon:focus-visible,.gprowmain:focus-visible,.gphandle:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.gprowmain{flex:1 1 0;min-width:0;overflow:hidden;display:flex;align-items:center;gap:12px;background:transparent;border:0;padding:0;color:inherit;cursor:pointer;text-align:left;font-family:inherit}
+.gphandle{width:34px;height:40px;flex:none;border:0;background:transparent;color:#8f8794;font-size:18px;cursor:grab;touch-action:none;border-radius:10px}
+.gphandle:active{cursor:grabbing}
+</style>
+<div class="kick reveal" style="font-size: 13px; letter-spacing: 5px; color: #8f8794">MA CONFIG</div>
+<h2 style="margin: 12px 0 14px; font-size: clamp(30px, 5vw, 52px); font-weight: 500; letter-spacing: -1px; line-height: 1.08; max-width: 760px">Vos réglages, rangés et prêts.</h2>
+<p style="margin: 0 0 32px; max-width: 640px; font-size: 17px; line-height: 1.6; color: #b3acb6">Rangez vos styles dans des dossiers, choisissez ce que le compteur affiche à l'allumage et l'ordre des jauges. Tout est gardé sur cet appareil.</p>
+<div class="gperso" style="display: grid; gap: 16px; align-items: start">
+
+<div class="gpcard">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+<h3 style="margin: 0; font-size: 21px; font-weight: 500">Mes styles</h3>
+<button class="gpbtn gpacc" onClick="{{psOpen}}">+ Enregistrer le style actuel</button>
+</div>
+<div style="font-size: 14px; color: #8f8794">{{psCurrent}}</div>
+<sc-if value="{{psSaving}}" hint-placeholder-val="{{ false }}">
+<div style="border-radius: 16px; border: 1px solid #2f2b33; background: #0f0e11; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<label class="gplab">Nom du style<input class="gpin" value="{{psDefName}}" maxlength="24" onInput="{{psNameIn}}" onKeyDown="{{psKey}}" autocomplete="off"></label>
+<label class="gplab">Dossier<input class="gpin" list="pg-dossiers" value="{{psDefFolder}}" maxlength="18" onInput="{{psFolderIn}}" onKeyDown="{{psKey}}" autocomplete="off"></label>
+<datalist id="pg-dossiers"><sc-for list="{{psFolderNames}}" as="f" hint-placeholder-count="2"><option value="{{f}}"></option></sc-for></datalist>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="gpbtn gpacc" onClick="{{psConfirm}}">Enregistrer</button><button class="gpbtn" onClick="{{psCancel}}">Annuler</button></div>
+</div>
+</sc-if>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{psChips}}" as="c" hint-placeholder-count="3">
+<button class="gpchip" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="background: {{c.bg}}; border: {{c.border}}; color: {{c.fg}}">{{c.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{psEmpty}}" hint-placeholder-val="{{ false }}">
+<div style="border-radius: 16px; border: 1px dashed #2f2b33; padding: 22px 18px; text-align: center; font-size: 15px; line-height: 1.55; color: #8f8794">{{psEmptyText}}</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{psList}}" as="st" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 10px 10px 12px; border-radius: 16px; background: {{st.bg}}; border: {{st.border}}; transition: border-color .25s, background .25s">
+<button class="gprowmain" onClick="{{st.apply}}" aria-label="Appliquer le style {{st.name}}">
+<div style="position: relative; width: 44px; height: 44px; flex: none; border-radius: 50%; background: {{st.face}}; box-shadow: 0 0 0 3px #3a3a3f, 0 0 12px {{st.glow}}, inset 0 0 0 2px {{st.ring}}">
+<div style="position: absolute; left: 21px; top: 6px; width: {{st.nw}}px; height: 18px; margin-left: {{st.nml}}px; border-radius: 2px; background: {{st.needle}}; transform-origin: 50% 16px; transform: rotate(40deg)"></div>
+</div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<div style="font-size: 16px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{st.name}}</div>
+<div style="font-size: 13px; color: #8f8794; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{st.meta}}</div>
+</div>
+</button>
+<sc-if value="{{st.active}}" hint-placeholder-val="{{ false }}"><div class="gpactive" style="flex: none; font-size: 11px; letter-spacing: 2px; color: var(--g)">ACTIF</div></sc-if>
+<button class="gpicon" onClick="{{st.star}}" aria-label="{{st.starLabel}}" title="{{st.starLabel}}" style="color: {{st.starColor}}; border-color: {{st.starBorder}}">★</button>
+<button class="gpicon" onClick="{{st.del}}" aria-label="{{st.delLabel}}" title="{{st.delLabel}}" style="width: {{st.delW}}; border-radius: 999px; color: {{st.delColor}}; border-color: {{st.delBorder}}; font-size: {{st.delFs}}">{{st.delText}}</button>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div class="gpcard">
+<h3 style="margin: 0; font-size: 21px; font-weight: 500">Au démarrage</h3>
+<div style="font-size: 15px; line-height: 1.55; color: #a8a1ab">Ce que le compteur affiche quand vous mettez le contact.</div>
+<div class="gplab">Écran affiché</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{pbScreens}}" as="c" hint-placeholder-count="5">
+<button class="gpchip" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="background: {{c.bg}}; border: {{c.border}}; color: {{c.fg}}">{{c.label}}</button>
+</sc-for>
+</div>
+<div class="gplab">Luminosité</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{pbLums}}" as="c" hint-placeholder-count="6">
+<button class="gpchip" onClick="{{c.pick}}" aria-pressed="{{c.on}}" aria-label="{{c.aria}}" style="min-width: 38px; padding: 0 10px; background: {{c.bg}}; border: {{c.border}}; color: {{c.fg}}">{{c.label}}</button>
+</sc-for>
+</div>
+<div class="gplab">Style</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{pbStyles}}" as="c" hint-placeholder-count="3">
+<button class="gpchip" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="background: {{c.bg}}; border: {{c.border}}; color: {{c.fg}}">{{c.label}}</button>
+</sc-for>
+</div>
+<button onClick="{{pbSweepToggle}}" role="switch" aria-checked="{{pbSweep}}" style="display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 48px; padding: 0; background: transparent; border: 0; color: #ece7e2; cursor: pointer; font: 15px 'Space Grotesk', sans-serif; text-align: left">
+<span>Balayage de l'aiguille à l'allumage</span>
+<span style="position: relative; width: 46px; height: 26px; flex: none; border-radius: 999px; background: {{pbSwBg}}; transition: background .25s"><span style="position: absolute; top: 3px; left: {{pbSwX}}px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: left .25s"></span></span>
+</button>
+<button class="gpbtn" onClick="{{pbTest}}" style="align-self: flex-start">Tester l'allumage</button>
+</div>
+
+<div class="gpcard">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+<h3 style="margin: 0; font-size: 21px; font-weight: 500">Ordre des jauges</h3>
+<button onClick="{{poReset}}" style="background: transparent; border: 0; padding: 6px 0; color: #8f8794; font: 13px 'Space Grotesk', sans-serif; cursor: pointer; text-decoration: underline; text-underline-offset: 3px">Ordre d'origine</button>
+</div>
+<div style="font-size: 15px; line-height: 1.55; color: #a8a1ab">Glissez la poignée pour changer l'ordre de défilement. L'œil retire une jauge du défilement.</div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{poRows}}" as="r" hint-placeholder-count="8">
+<div style="position: relative; z-index: {{r.z}}; height: 52px; margin-bottom: 6px; box-sizing: border-box; display: flex; align-items: center; gap: 4px; padding: 0 6px 0 2px; border-radius: 14px; background: {{r.bg}}; border: {{r.border}}; box-shadow: {{r.sh}}; transform: {{r.tf}}; transition: {{r.tr}}; opacity: {{r.op}}">
+<button class="gphandle" onPointerDown="{{r.grab}}" onKeyDown="{{r.key}}" aria-label="{{r.grabLabel}}">⠿</button>
+<div style="width: 22px; flex: none; font: 12px 'JetBrains Mono', monospace; color: {{r.numColor}}">{{r.num}}</div>
+<button class="gprowmain" onClick="{{r.show}}" aria-label="Afficher {{r.name}} sur le compteur" style="font-size: 15px; min-height: 40px">{{r.name}}</button>
+<button class="gpicon" onClick="{{r.up}}" aria-label="Monter {{r.name}}" style="width: 32px; height: 32px; border-color: transparent">↑</button>
+<button class="gpicon" onClick="{{r.down}}" aria-label="Descendre {{r.name}}" style="width: 32px; height: 32px; border-color: transparent">↓</button>
+<button class="gpicon" onClick="{{r.eye}}" aria-label="{{r.eyeLabel}}" title="{{r.eyeLabel}}" style="width: 34px; height: 34px; color: {{r.eyeColor}}">
+<sc-if value="{{r.shown}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7s10 7 10 7s-3.6 7-10 7s-10-7-10-7z"></path><circle cx="12" cy="12" r="3"></circle></svg></sc-if>
+<sc-if value="{{r.hidden}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1"></path><path d="M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6"></path></svg></sc-if>
+</button>
+</div>
+</sc-for>
+</div>
+<div style="font-size: 13px; color: #8f8794">{{poCount}}</div>
+</div>
+
+</div>
+</section>
+
 <section id="g-fonctions" style="max-width: 1120px; margin: 0 auto; padding: 110px 20px 0">
 <div class="kick reveal" style="font-size: 13px; letter-spacing: 5px; color: #8f8794">FONCTIONS</div>
 <h2 style="margin: 12px 0 36px; font-size: clamp(30px, 5vw, 52px); font-weight: 500; letter-spacing: -1px; line-height: 1.08; max-width: 720px">Un geste, une info.</h2>
@@ -1011,7 +1138,7 @@ if(window.__DCF&&window.__DCF[id])return done();var el=document.createElement('s
 <div style="border-radius: 22px; background: #141316; border: 1px solid #242127; padding: 28px; display: flex; flex-direction: column; gap: 12px">
 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ece7e2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg>
 <h3 style="margin: 0; font-size: 21px; font-weight: 500">Appui long, le menu</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #a8a1ab">Gardez le doigt sur l'écran : luminosité, thème et aiguille se règlent sans sortir le téléphone.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #a8a1ab">Gardez le doigt sur l'écran : luminosité, thème et aiguille se règlent sans sortir le téléphone. Vos styles enregistrés s'y retrouvent aussi.</p>
 </div>
 <div style="border-radius: 22px; background: #141316; border: 1px solid #242127; padding: 28px; display: flex; flex-direction: column; gap: 12px">
 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ece7e2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3l-8 11h6l-1 7l8-11h-6z"></path></svg>
@@ -1483,7 +1610,7 @@ if(window.__DCF&&window.__DCF[id])return done();var el=document.createElement('s
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { c3dDrive: false, c3dNight: false, open: {}, carSel: null, carCol: 1, gAcc: 0, pRun: false, pT: 0, pV: 0, pDone: false, pBest: null, pHist: [], product: 'car', gIdx: 0, gTheme: 0, gNeedle: 0, gLum: 4, gMenu: false, sim: { rpm: 950, kmh: 0, tps: 0, eau: 88, huile: 96, iat: 31, batt: 14.1, gx: 0, gy: 0, trail: [], gmax: 0 }, voice: 1, randomVoice: true, on: true, booting: false, gif: 0, saved: 0, fx: 0, col: 0, vol: 6, lum: 4, night: false, barMode: 'ambient', toast: '' };
+    this.state = { c3dDrive: false, c3dNight: false, open: {}, carSel: null, carCol: 1, gAcc: 0, pRun: false, pT: 0, pV: 0, pDone: false, pBest: null, pHist: [], product: 'car', gIdx: 0, gTheme: 0, gNeedle: 0, gLum: 4, gMenu: false, gStyles: [], gOrder: [0, 1, 2, 3, 4, 5, 6, 7], gHide: [], gBoot: { screen: -1, lum: 0, style: '', sweep: true }, gSaving: false, gFolder: '', gDelArm: '', gSweep: null, gOff: false, gDrag: null, sim: { rpm: 950, kmh: 0, tps: 0, eau: 88, huile: 96, iat: 31, batt: 14.1, gx: 0, gy: 0, trail: [], gmax: 0 }, voice: 1, randomVoice: true, on: true, booting: false, gif: 0, saved: 0, fx: 0, col: 0, vol: 6, lum: 4, night: false, barMode: 'ambient', toast: '' };
   }
   flash(mode) {
     this.setState({ barMode: mode });
@@ -1611,6 +1738,12 @@ class Component extends DCLogic {
     this._fx = null; this._fxCv = null;
   }
   componentDidUpdate() {
+    if (this.gReady) {
+      try {
+        const js = JSON.stringify(this.gPersoData(this.state));
+        if (js !== this.gSavedJs) { this.gSavedJs = js; clearTimeout(this.gst); this.gst = setTimeout(() => { try { localStorage.setItem('pillarGauge.perso.v1', js); } catch (e) {} }, 300); }
+      } catch (e) {}
+    }
     this.scanReveal();
     try { this.fxEnsure(); } catch (e) {}
     try { this.c3dEnsure(); this.c3dSync(); this.c3dActive(); } catch (e) {}
@@ -1625,6 +1758,9 @@ class Component extends DCLogic {
     } catch (e) {}
   }
   componentDidMount() {
+    try { const pr = this.gPersoLoad(); this.setState(Object.assign(pr, this.gBootState(Object.assign({}, this.state, pr)))); } catch (e) {}
+    this.gReady = true;
+    if (this.state.product === 'gauge' && this.state.gBoot.sweep) { this.gSwept = true; setTimeout(() => this.gSweepRun(), 400); }
     setTimeout(() => { try { this.c3dEnsure(); } catch (e) {} try { this.fxEnsure(); } catch (e) {} }, 0);
     this.voiceLoad = () => { if (this._voiceAsked) return; this._voiceAsked = true; try {          // voix : chargées seulement quand on en a besoin, pas au démarrage
       fetch('assets/b02542eb182e0d24577c0319a7de0bd5.json').then((r) => r.json()).then((d) => {
@@ -1672,6 +1808,7 @@ class Component extends DCLogic {
   }
   componentWillUnmount() {
     try { this.fxStop(); } catch (e) {}
+    try { cancelAnimationFrame(this.swr); clearTimeout(this.swt); clearTimeout(this.gst); clearTimeout(this.dat); if (this.dragEnd) this.dragEnd(); } catch (e) {}
     try { if (this.c3d) this.c3d.dispose(); if (this.c3dRO) this.c3dRO.disconnect(); if (this.c3dIO) this.c3dIO.disconnect(); } catch (e) {}
     clearTimeout(this.bt); clearTimeout(this.tt); clearTimeout(this.boot); clearTimeout(this.st); clearTimeout(this.lp); clearInterval(this.iv); clearInterval(this.pi); clearTimeout(this.sc); clearTimeout(this.ct); clearTimeout(this.ft); clearTimeout(this.vt); clearTimeout(this.vs);
     try { if (window.speechSynthesis && this.loadVoices) window.speechSynthesis.removeEventListener('voiceschanged', this.loadVoices); } catch (e) {}
@@ -2148,6 +2285,221 @@ class Component extends DCLogic {
     if (a.c) { th.accent = a.c; th.needle = a.c; if (th.mode === 'digital') { th.text = a.c; } }
     return th;
   }
+  // ---- Ma config : styles en dossiers, démarrage, ordre des jauges (gardés sur l'appareil) ----
+  gOrderFull(s) {
+    const n = this.gaugeDefs().length;
+    const o = (s.gOrder || []).filter((i, k, a) => i >= 0 && i < n && a.indexOf(i) === k);
+    for (let i = 0; i < n; i++) if (o.indexOf(i) < 0) o.push(i);
+    return o;
+  }
+  gVisible(s) {
+    const v = this.gOrderFull(s).filter((i) => (s.gHide || []).indexOf(i) < 0);
+    return v.length ? v : [this.gOrderFull(s)[0]];
+  }
+  gStep(d) {
+    const s = this.state; const v = this.gVisible(s);
+    let p = v.indexOf(s.gIdx); p = p < 0 ? 0 : (p + d + v.length) % v.length;
+    this.setState({ gIdx: v[p] });
+  }
+  gPersoData(s) {
+    return { v: 1, styles: s.gStyles, order: this.gOrderFull(s), hide: s.gHide, boot: s.gBoot,
+      last: { idx: s.gIdx, theme: s.gTheme, acc: s.gAcc || 0, needle: s.gNeedle, lum: s.gLum } };
+  }
+  gPersoLoad() {
+    let d = null;
+    try { d = JSON.parse(localStorage.getItem('pillarGauge.perso.v1') || 'null'); } catch (e) {}
+    const nT = this.gaugeThemes().length, nA = this.gaugeAccents().length, nG = this.gaugeDefs().length;
+    const ok = (x, n) => Number.isInteger(x) && x >= 0 && x < n;
+    const upd = {};
+    if (d && typeof d === 'object') {
+      if (Array.isArray(d.styles)) upd.gStyles = d.styles.filter((x) => x && typeof x.id === 'string' && ok(x.theme, nT) && ok(x.acc, nA)).slice(0, 60)
+        .map((x) => ({ id: x.id, name: String(x.name || 'Style').slice(0, 24), folder: String(x.folder || 'Général').slice(0, 18), theme: x.theme, acc: x.acc, needle: x.needle === 1 ? 1 : 0 }));
+      if (Array.isArray(d.order)) upd.gOrder = d.order.filter((x) => ok(x, nG));
+      if (Array.isArray(d.hide)) upd.gHide = d.hide.filter((x) => ok(x, nG));
+      if (d.boot && typeof d.boot === 'object') upd.gBoot = { screen: ok(d.boot.screen, nG) ? d.boot.screen : -1, lum: ok(d.boot.lum, 6) ? d.boot.lum : 0, style: typeof d.boot.style === 'string' ? d.boot.style : '', sweep: d.boot.sweep !== false };
+      const l = d.last || {};
+      if (ok(l.theme, nT)) upd.gTheme = l.theme;
+      if (ok(l.acc, nA)) upd.gAcc = l.acc;
+      if (l.needle === 0 || l.needle === 1) upd.gNeedle = l.needle;
+      if (ok(l.lum, 6) && l.lum > 0) upd.gLum = l.lum;
+      if (ok(l.idx, nG)) upd.gIdx = l.idx;
+    }
+    return upd;
+  }
+  gBootState(s) {                      // ce que le compteur affiche à l'allumage
+    const b = s.gBoot || {}; const upd = {};
+    const st = b.style ? (s.gStyles || []).find((x) => x.id === b.style) : null;
+    if (st) { upd.gTheme = st.theme; upd.gAcc = st.acc; upd.gNeedle = st.needle; }
+    if (b.lum) upd.gLum = b.lum;
+    const vis = this.gVisible(Object.assign({}, s, upd));
+    const want = b.screen >= 0 ? b.screen : s.gIdx;
+    upd.gIdx = vis.indexOf(want) >= 0 ? want : vis[0];
+    return upd;
+  }
+  gSweepRun() {                        // balayage de l'aiguille, comme à la mise du contact
+    cancelAnimationFrame(this.swr); clearTimeout(this.swt);
+    const t0 = performance.now(), D = 1500;
+    const ease = (x) => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+    const step = () => {
+      const t = (performance.now() - t0) / D;
+      if (t >= 1) { this.setState({ gSweep: null }); return; }
+      this.setState({ gSweep: t < .45 ? ease(t / .45) : t < .55 ? 1 : ease((1 - t) / .45) });
+      this.swr = requestAnimationFrame(step);
+    };
+    step();
+  }
+  gPowerOn() {                         // « Tester l'allumage » : écran éteint, réglages de démarrage, balayage
+    clearTimeout(this.swt); cancelAnimationFrame(this.swr);
+    this.setState({ gOff: true, gMenu: false, gSweep: null });
+    try { const el = document.getElementById('g-essayer'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+    this.swt = setTimeout(() => {
+      this.setState(Object.assign({ gOff: false }, this.gBootState(this.state)));
+      if (this.state.gBoot.sweep) this.swt = setTimeout(() => this.gSweepRun(), 250);
+    }, 650);
+  }
+  gPersoVals(s) {
+    const acc = this.effTheme(s).accent;
+    const chip = (on) => ({ bg: on ? acc : 'rgba(255,255,255,.04)', border: on ? '1px solid ' + acc : '1px solid #2f2b33', fg: on ? '#0a090b' : '#d6d0d9', on: on ? 'true' : 'false' });
+    const styles = s.gStyles || [];
+    const cur = this.gStyleOf(s);
+    const folders = [];
+    styles.forEach((x) => { if (folders.indexOf(x.folder) < 0) folders.push(x.folder); });
+    folders.sort((a, b) => a.localeCompare(b, 'fr'));
+    const fSel = folders.indexOf(s.gFolder) >= 0 ? s.gFolder : '';
+    const shown = styles.filter((x) => !fSel || x.folder === fSel);
+    const defs = this.gaugeDefs(), order = this.gOrderFull(s), hide = s.gHide || [], vis = this.gVisible(s);
+    const save = (upd) => this.setState(upd);
+    const move = (from, to) => {
+      const o = this.gOrderFull(this.state).slice(); if (to < 0 || to >= o.length) return;
+      const m = o.splice(from, 1)[0]; o.splice(to, 0, m); save({ gOrder: o });
+    };
+    const drag = s.gDrag;
+    const curStyle = styles.find((x) => this.gStyleSame(x, cur));
+    const menuIdx = curStyle ? styles.indexOf(curStyle) : -1;
+    const applyAt = (k) => { const x = styles[(k + styles.length) % styles.length]; if (x) save({ gTheme: x.theme, gAcc: x.acc, gNeedle: x.needle }); };
+    return {
+      psCurrent: 'Réglage actuel : ' + this.gStyleMeta(cur),
+      psOpen: () => { this.psName = ''; this.psFolder = ''; this.setState({ gSaving: !this.state.gSaving }); },
+      psSaving: !!s.gSaving,
+      psDefName: 'Style ' + (styles.length + 1),
+      psDefFolder: fSel || (folders[0] || 'Général'),
+      psFolderNames: folders,
+      psNameIn: (e) => { this.psName = e.target.value; },
+      psFolderIn: (e) => { this.psFolder = e.target.value; },
+      psKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.psDoSave(); } else if (e.key === 'Escape') this.setState({ gSaving: false }); },
+      psConfirm: () => this.psDoSave(),
+      psCancel: () => this.setState({ gSaving: false }),
+      psChips: styles.length ? [Object.assign({ label: 'Tous · ' + styles.length, pick: () => save({ gFolder: '' }) }, chip(!fSel))]
+        .concat(folders.map((f) => Object.assign({ label: f + ' · ' + styles.filter((x) => x.folder === f).length, pick: () => save({ gFolder: f }) }, chip(fSel === f)))) : [],
+      psEmpty: !styles.length,
+      psEmptyText: 'Aucun style enregistré. Choisissez un thème, une couleur et une aiguille, puis enregistrez-les pour les retrouver d’un geste.',
+      psList: shown.map((x) => {
+        const th = this.gaugeThemes()[x.theme]; const col = this.gaugeAccents()[x.acc].c || th.accent;
+        const active = this.gStyleSame(x, cur); const star = s.gBoot.style === x.id; const armed = s.gDelArm === x.id;
+        return {
+          name: x.name, meta: (fSel ? '' : x.folder + ' · ') + this.gStyleMeta(x), active,
+          face: th.face, glow: col + '55', ring: th.mode === 'needle' ? 'transparent' : col, needle: th.mode === 'digital' || th.mode === 'race' ? 'transparent' : col,
+          nw: x.needle ? 4 : 2, nml: x.needle ? -2 : -1,
+          bg: active ? 'color-mix(in srgb, ' + col + ' 9%, #141316)' : '#0f0e11', border: active ? '1px solid ' + col : '1px solid #242127',
+          apply: () => save({ gTheme: x.theme, gAcc: x.acc, gNeedle: x.needle, gDelArm: '' }),
+          star: () => save({ gBoot: Object.assign({}, this.state.gBoot, { style: star ? '' : x.id }) }),
+          starLabel: star ? 'Ne plus utiliser ' + x.name + ' au démarrage' : 'Utiliser ' + x.name + ' au démarrage',
+          starColor: star ? acc : '#6f6873', starBorder: star ? acc : 'rgba(255,255,255,.12)',
+          del: () => {
+            if (this.state.gDelArm !== x.id) { clearTimeout(this.dat); this.dat = setTimeout(() => this.setState({ gDelArm: '' }), 3000); save({ gDelArm: x.id }); return; }
+            clearTimeout(this.dat);
+            const b = this.state.gBoot;
+            save({ gStyles: this.state.gStyles.filter((y) => y.id !== x.id), gDelArm: '', gBoot: b.style === x.id ? Object.assign({}, b, { style: '' }) : b });
+          },
+          delLabel: armed ? 'Confirmer la suppression de ' + x.name : 'Supprimer ' + x.name,
+          delText: armed ? 'Supprimer' : '✕', delW: armed ? 'auto' : '38px', delFs: armed ? '13px' : '15px',
+          delColor: armed ? '#ff5b6a' : '#8f8794', delBorder: armed ? '#ff5b6a' : 'rgba(255,255,255,.12)'
+        };
+      }),
+      gMenuStyles: styles.length > 0,
+      gMenuStyleName: curStyle ? curStyle.name : 'Mes styles',
+      gStyleNext: () => applyAt(menuIdx + 1),
+      gStylePrev: () => applyAt(menuIdx < 0 ? styles.length - 1 : menuIdx - 1),
+      pbScreens: [Object.assign({ label: 'Dernier affiché', pick: () => save({ gBoot: Object.assign({}, this.state.gBoot, { screen: -1 }) }) }, chip(s.gBoot.screen < 0 || vis.indexOf(s.gBoot.screen) < 0))]
+        .concat(vis.map((i) => Object.assign({ label: defs[i].name, pick: () => save({ gBoot: Object.assign({}, this.state.gBoot, { screen: i }) }) }, chip(s.gBoot.screen === i)))),
+      pbLums: [0, 1, 2, 3, 4, 5].map((l) => Object.assign({ label: l ? String(l) : 'Dernière', aria: l ? 'Luminosité ' + l + ' sur 5' : 'Garder la dernière luminosité', pick: () => save({ gBoot: Object.assign({}, this.state.gBoot, { lum: l }) }) }, chip((s.gBoot.lum || 0) === l))),
+      pbStyles: [Object.assign({ label: 'Dernier réglage', pick: () => save({ gBoot: Object.assign({}, this.state.gBoot, { style: '' }) }) }, chip(!s.gBoot.style || !styles.some((x) => x.id === s.gBoot.style)))]
+        .concat(styles.map((x) => Object.assign({ label: '★ ' + x.name, pick: () => save({ gBoot: Object.assign({}, this.state.gBoot, { style: x.id }) }) }, chip(s.gBoot.style === x.id)))),
+      pbSweep: s.gBoot.sweep ? 'true' : 'false',
+      pbSwBg: s.gBoot.sweep ? acc : '#3a3640', pbSwX: s.gBoot.sweep ? 23 : 3,
+      pbSweepToggle: () => save({ gBoot: Object.assign({}, this.state.gBoot, { sweep: !this.state.gBoot.sweep }) }),
+      pbTest: () => this.gPowerOn(),
+      poReset: () => save({ gOrder: defs.map((_, i) => i), gHide: [] }),
+      poCount: vis.length + ' jauge' + (vis.length > 1 ? 's' : '') + ' dans le défilement' + (hide.length ? ' · ' + hide.length + ' masquée' + (hide.length > 1 ? 's' : '') : ''),
+      poRows: order.map((d, k) => {
+        const hidden = hide.indexOf(d) >= 0; const dragging = drag && drag.pos === k; const cur = d === s.gIdx;
+        return {
+          name: defs[d].name, num: String(k + 1).padStart(2, '0'), shown: !hidden, hidden,
+          numColor: cur ? acc : '#6f6873',
+          bg: dragging ? '#1d1b20' : '#0f0e11', border: cur ? '1px solid ' + acc : '1px solid #242127',
+          sh: dragging ? '0 14px 30px rgba(0,0,0,.55)' : 'none', z: dragging ? 3 : 1,
+          tf: dragging ? 'translateY(' + drag.dy.toFixed(1) + 'px) scale(1.02)' : 'none',
+          tr: dragging ? 'none' : 'transform .2s ease, background .2s', op: hidden ? .5 : 1,
+          grabLabel: 'Déplacer ' + defs[d].name + ' (flèches haut et bas)',
+          grab: (e) => this.poGrab(k, e),
+          key: (e) => { if (e.key === 'ArrowUp') { e.preventDefault(); move(k, k - 1); } else if (e.key === 'ArrowDown') { e.preventDefault(); move(k, k + 1); } },
+          show: () => { if (hidden) save({ gHide: this.state.gHide.filter((x) => x !== d), gIdx: d }); else save({ gIdx: d }); },
+          up: () => move(k, k - 1), down: () => move(k, k + 1),
+          eye: () => {
+            const h = this.state.gHide || [];
+            if (hidden) { save({ gHide: h.filter((x) => x !== d) }); return; }
+            if (vis.length <= 1) return;               // au moins une jauge reste visible
+            const nh = h.concat([d]); const upd = { gHide: nh };
+            if (this.state.gIdx === d) { const v2 = this.gVisible(Object.assign({}, this.state, { gHide: nh })); upd.gIdx = v2[0]; }
+            save(upd);
+          },
+          eyeLabel: hidden ? 'Remettre ' + defs[d].name + ' dans le défilement' : 'Retirer ' + defs[d].name + ' du défilement',
+          eyeColor: hidden ? '#6f6873' : '#d6d0d9'
+        };
+      })
+    };
+  }
+  psDoSave() {
+    const s = this.state; const cur = this.gStyleOf(s); const styles = s.gStyles || [];
+    const name = (this.psName || '').trim() || 'Style ' + (styles.length + 1);
+    const folders = []; styles.forEach((x) => { if (folders.indexOf(x.folder) < 0) folders.push(x.folder); });
+    const folder = ((this.psFolder || '').trim() || (folders.indexOf(s.gFolder) >= 0 ? s.gFolder : (folders[0] || 'Général'))).slice(0, 18);
+    const same = styles.find((x) => x.name.toLowerCase() === name.toLowerCase() && x.folder === folder);
+    const list = same ? styles.map((x) => x === same ? Object.assign({}, x, cur) : x)
+      : styles.concat([Object.assign({ id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: name.slice(0, 24), folder }, cur)]).slice(-60);
+    this.setState({ gStyles: list, gSaving: false, gFolder: s.gFolder && s.gFolder !== folder ? folder : s.gFolder });
+  }
+  poGrab(pos, e) {                     // glisser-déposer d'une ligne de l'ordre des jauges
+    if (e.button !== undefined && e.button !== 0) return;
+    e.preventDefault();
+    const STEP = 58;
+    this.dragS = { pos, y0: e.clientY };
+    this.setState({ gDrag: { pos, dy: 0 } });
+    const mv = (ev) => {
+      const d = this.dragS; if (!d) return;
+      const n = this.gOrderFull(this.state).length;
+      let dy = ev.clientY - d.y0;
+      const to = Math.max(0, Math.min(n - 1, d.pos + Math.round(dy / STEP)));
+      if (to !== d.pos) {
+        const o = this.gOrderFull(this.state).slice(); const m = o.splice(d.pos, 1)[0]; o.splice(to, 0, m);
+        d.y0 += (to - d.pos) * STEP; d.pos = to; dy = ev.clientY - d.y0;
+        this.setState({ gOrder: o, gDrag: { pos: to, dy } });
+      } else this.setState({ gDrag: { pos: d.pos, dy } });
+    };
+    const up = () => {
+      this.dragS = null;
+      window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+      this.dragEnd = null; this.setState({ gDrag: null });
+    };
+    window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+    this.dragEnd = up;
+  }
+  gStyleOf(s) { return { theme: s.gTheme, acc: s.gAcc || 0, needle: s.gNeedle }; }
+  gStyleSame(a, b) { return a.theme === b.theme && a.acc === b.acc && a.needle === b.needle; }
+  gStyleMeta(x) {
+    const a = this.gaugeAccents()[x.acc];
+    return this.gaugeThemes()[x.theme].name + ' · ' + (x.acc ? a.name.toLowerCase() : 'couleur du thème') + ' · aiguille ' + (x.needle ? 'épaisse' : 'fine');
+  }
   gaugeView(s) {
     const g = this.gaugeDefs()[s.gIdx];
     const th = this.effTheme(s);
@@ -2155,7 +2507,7 @@ class Component extends DCLogic {
     const mode = isG ? 'g' : th.mode;
     const isNeedle = mode === 'needle';
     const showTicks = mode === 'needle' || mode === 'radar';
-    const v = isG ? Math.hypot(s.sim.gx || 0, s.sim.gy || 0) : s.sim[g.key];
+    const v = isG ? Math.hypot(s.sim.gx || 0, s.sim.gy || 0) : (s.gSweep !== null && s.gSweep !== undefined ? g.min + (g.max - g.min) * s.gSweep : s.sim[g.key]);
     const span = g.max - g.min;
     const frac = (x) => (Math.min(g.max, Math.max(g.min, x)) - g.min) / span;
     const ang = (x) => -135 + 270 * frac(x);
@@ -2212,7 +2564,7 @@ class Component extends DCLogic {
       ticks, labels,
       nameUp: g.name.toUpperCase(), unit: g.unit, val: g.fmt(v),
       angle: ang(v).toFixed(2), nw, nml: -nw / 2,
-      dots: this.gaugeDefs().map((_, i) => ({ c: i === s.gIdx ? th.accent : th.muted + '66' })),
+      dots: this.gVisible(s).map((i) => ({ c: i === s.gIdx ? th.accent : th.muted + '66' })),
       shift: !isG && g.red !== null && v >= g.red
     };
   }
@@ -2238,6 +2590,7 @@ class Component extends DCLogic {
   }
   switchTo(p, col) {
     const s = this.state;
+    if (p === 'gauge' && !this.gSwept && s.gBoot && s.gBoot.sweep) { this.gSwept = true; clearTimeout(this.swt); this.swt = setTimeout(() => this.gSweepRun(), 900); }
     if (s.pt) return;
     if (p === 'sp' && this.voiceLoad) this.voiceLoad();
     if (s.product === p) { if (s.gMenu) this.setState({ gMenu: false }); return; }
@@ -2661,13 +3014,13 @@ class Component extends DCLogic {
       gAccent: this.effTheme(s).accent,
       gv: this.gaugeView(s),
       gMenu: s.gMenu, gLum: s.gLum,
-      gDim: String(((5 - s.gLum) * 0.16).toFixed(2)),
+      gDim: s.gOff ? '1' : String(((5 - s.gLum) * 0.16).toFixed(2)),
       gGlow: String((0.2 + s.gLum * 0.16).toFixed(2)),
       gThemeName: this.gaugeThemes()[s.gTheme].name,
       gNeedleName: s.gNeedle === 0 ? 'fine' : 'épaisse',
       gStatus: this.gaugeDefs()[s.gIdx].name + ' · thème ' + this.gaugeThemes()[s.gTheme].name + ' · luminosité ' + s.gLum + '/5',
-      gNext: () => this.setState({ gIdx: (this.state.gIdx + 1) % 7 }),
-      gPrev: () => this.setState({ gIdx: (this.state.gIdx + 6) % 7 }),
+      gNext: () => this.gStep(1),
+      gPrev: () => this.gStep(-1),
       gOpen: () => this.setState({ gMenu: true }),
       gClose: () => this.setState({ gMenu: false }),
       gLumUp: () => this.setState({ gLum: Math.min(5, this.state.gLum + 1) }),
@@ -2689,8 +3042,8 @@ class Component extends DCLogic {
         this.pd = null;
         if (!pd || pd.long) return;
         const dx = e.clientX - pd.x;
-        if (dx < -30) this.setState({ gIdx: (this.state.gIdx + 1) % 7 });
-        else if (dx > 30) this.setState({ gIdx: (this.state.gIdx + 6) % 7 });
+        if (dx < -30) this.gStep(1);
+        else if (dx > 30) this.gStep(-1);
       },
       gCancel: () => { clearTimeout(this.lp); this.pd = null; },
       pRing: 'conic-gradient(from 0deg, ' + this.effTheme(s).accent + ' 0deg ' + (3.6 * Math.min(100, s.pV)).toFixed(1) + 'deg, #1f1f23 ' + (3.6 * Math.min(100, s.pV)).toFixed(1) + 'deg 360deg)',
@@ -2721,8 +3074,8 @@ class Component extends DCLogic {
       },
       perfReset: () => { clearInterval(this.pi); this.setState({ pRun: false, pT: 0, pV: 0, pDone: false, pBest: null, pHist: [] }); },
       gKey: (e) => {
-        if (e.key === 'ArrowRight') { e.preventDefault(); this.setState({ gIdx: (this.state.gIdx + 1) % 7 }); }
-        else if (e.key === 'ArrowLeft') { e.preventDefault(); this.setState({ gIdx: (this.state.gIdx + 6) % 7 }); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); this.gStep(1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); this.gStep(-1); }
         else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.setState({ gMenu: true }); }
       },
       gThemes: this.gaugeThemes().map((t, i) => {
@@ -2751,6 +3104,7 @@ class Component extends DCLogic {
       gAccLine: (s.gAcc || 0) === 0 ? 'Couleur du thème ' + this.gaugeThemes()[s.gTheme].name : 'Couleur ' + this.gaugeAccents()[s.gAcc].name + ' sur le thème ' + this.gaugeThemes()[s.gTheme].name,
       gAccNext: () => this.setState({ gAcc: ((this.state.gAcc || 0) + 1) % 10 }),
       gAccPrev: () => this.setState({ gAcc: ((this.state.gAcc || 0) + 9) % 10 }),
+      ...this.gPersoVals(s),
       gList: this.gaugeDefs().map((g, i) => ({
         num: '0' + (i + 1), name: g.name, range: g.range,
         border: i === s.gIdx ? '1px solid ' + this.effTheme(s).accent : '1px solid #242127',
